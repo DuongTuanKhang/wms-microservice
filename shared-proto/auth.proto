@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+package auth;
+
+option java_multiple_files = true;
+option java_package = "auth_service.grpc";
+option java_outer_classname = "AuthProto";
+
+service AuthService {
+  rpc CreateUser (CreateUserRequest) returns (CreateUserResponse);
+  rpc Login (LoginRequest) returns (LoginResponse);
+  rpc CheckPermission (CheckPermissionRequest) returns (CheckPermissionResponse);
+  rpc ListRoles (ListRolesRequest) returns (ListRolesResponse);
+
+  rpc ListUsers (ListUsersRequest) returns (ListUsersResponse);
+}
+
+message CreateUserRequest {
+  string username = 1;
+  string password = 2;
+  int64 role_id = 3;
+}
+
+message CreateUserResponse {
+  int64 id = 1;
+  string username = 2;
+  string role_name = 3;
+}
+
+message LoginRequest {
+  string username = 1;
+  string password = 2;
+}
+
+message LoginResponse {
+  string access_token = 1;
+}
+
+message CheckPermissionRequest {
+  int64 user_id = 1;
+  string permission = 2;
+}
+
+message CheckPermissionResponse {
+  bool allowed = 1;
+}
+
+message ListRolesRequest {
+}
+
+message RoleResponse {
+  int64 id = 1;
+  string name = 2;
+}
+
+message ListRolesResponse {
+  repeated RoleResponse roles = 1;
+}
+
+message ListUsersRequest {
+}
+
+message UserResponse {
+  int64 id = 1;
+  string username = 2;
+  string role_name = 3;
+}
+
+message ListUsersResponse {
+  repeated UserResponse users = 1;
+}
